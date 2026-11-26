@@ -12,6 +12,7 @@ const KEY_BINDINGS = {
   right: [68, "KeyD"],
   jump: [32, "Space"],
   shoot: [16, "ShiftLeft", "ShiftRight"],
+  debug: [192, "Backquote"],
 };
 
 function anyKeyDown(binding) {
@@ -47,6 +48,7 @@ class InputState {
     const jumpDown = anyKeyDown(KEY_BINDINGS.jump);
     this.jumpPressed = jumpDown && !this.jumpHeld;
     this.jumpHeld = jumpDown;
+    this.debugging = anyKeyDown(KEY_BINDINGS.debug);
   }
 
   // -1 (left), 0, or +1 (right). Both keys held cancel out.

@@ -211,6 +211,11 @@ function draw() {
         }
     }
 
+    //only draw debug visuals if the debug key is pressed
+    if (inputs.debugging) {
+        drawDebugVisuals();
+    }
+
     if (powerUps.gameOver) {
         noLoop();
         overLabel = createDiv(`GAME OVER`);
