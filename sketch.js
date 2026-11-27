@@ -199,6 +199,7 @@ function draw() {
 
         if (power.z < -200) {
             power.z = canvasDepth;
+            power.prevZ = canvasDepth;
         }
     }
 
@@ -208,6 +209,7 @@ function draw() {
         enemy.update(worldSpeed);
         if (enemy.z < -200) {
             enemy.z = canvasDepth;
+            enemy.prevZ = canvasDepth;
         }
     }
 
