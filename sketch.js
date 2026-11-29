@@ -29,6 +29,8 @@ function setup() {
     livesLabel.style('color', 'white');
 
     p = new Player();
+
+    startLevel(1)
 }
 
 function draw() {
@@ -63,7 +65,7 @@ function draw() {
 
     // SPAWN ENEMIES //
 
-    if (spawn_timer % PHYSICS.spawnInterval === 0 && enemySkeletons.length < 10) {
+    if (spawn_timer % getSpawnInterval() === 0 && canSpawnEnemy() === true) {
         const isUp = Math.random() < 0.5;
         enemySkeletons.push(
             new EnemyBody(
@@ -73,7 +75,12 @@ function draw() {
                 isUp
             )
         );
-        enemyImage.push(new asteroid(false));
+        //OLD CODE (if u want to revert it): 
+        //enemyImage.push(new asteroid(false));
+
+        //NEW CODE: (20% chance of spawning nebulas)
+        enemyImage.push(Math.random() < 0.2 ? new nebula(false) : new asteroid(false))
+        onEnemySpawned()
     }
 
     // SPAWN POWERUPS //
@@ -212,6 +219,8 @@ function draw() {
             enemy.prevZ = canvasDepth;
         }
     }
+
+    updateLevel()
 
     //only draw debug visuals if the debug key is pressed
     if (inputs.debugging) {

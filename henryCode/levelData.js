@@ -29,10 +29,7 @@ let levelSpawned = 0
 //transition between levels will have text and stuff. will block spawning for 2 seconds
 let levelTransition = false
 
-//the text for levels when u move onto next level it'll say like LEVEL 3, LEVEL 4, etc.
-let bannerText = ""
 
-let bannerTimer = 0
 
 function getSpawnInterval() {
     return getLevelData(currentLevel).spawnInterval
@@ -51,13 +48,12 @@ function onEnemySpawned() {
 
 //begins the level
 function startLevel(n) {
-    currentLevel() = n
+    currentLevel = n
     levelSpawned = 0
     levelTransition = false
 }
 
 function updateLevel() {
-    drawBanner()
 
     if (levelTransition) return
 
@@ -67,6 +63,25 @@ function updateLevel() {
         const nextLevel = currentLevel + 1
 
         showBanner(nextLevel === levels.length ? `LEVEL ${nextLevel} - ENDLESS` : `LEVEL ${nextLevel}`)
+
+        setTimeout(() => {
+            if (!powerUps.gameOver) startLevel(nextLevel)
+            }, 5000)
+        
     }
+}
+//sets the banner's text and starts it's timer ticking down
+let bannerText
+function showBanner(message) {
+    bannerText = createDiv(message)
+    bannerText.position(width / 2, 60)
+    bannerText.style('color', 'white')
+    bannerText.style('font-weight', 'bold')
+    bannerText.style('font-size', '36pt')
+    bannerText.style('transform', 'translateX(-50%)')
+    
+    //removes banner after 5 seconds
+    const b = bannerText
+    setTimeout(() => b.remove(), 5000)
 }
 
