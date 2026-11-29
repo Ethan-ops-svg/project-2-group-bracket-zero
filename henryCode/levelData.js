@@ -10,11 +10,11 @@ let currentLevel = 1
 //level 6 is an infinite mode so if you manage to clear the first 5 levels it's just an infinite mode until you die. 
 const levels = [
     {enemyCount: 10, spawnInterval: 90, maxEnemies: 4},
-    {enemyCount: 15, spawnInterval: 75, maxEnemies: 5},
-    {enemyCount: 18, spawnInterval: 65, maxEnemies: 6},
-    {enemyCount: 22, spawnInterval: 55, maxEnemies: 8},
-    {enemyCount: 25, spawnInterval: 45, maxEnemies: 10},
-    {enemyCount: Infinity, spawnInterval: 40, maxEnemies: 10}
+    {enemyCount: 13, spawnInterval: 70, maxEnemies: 6},
+    {enemyCount: 16, spawnInterval: 60, maxEnemies: 8},
+    {enemyCount: 20, spawnInterval: 50, maxEnemies: 10},
+    {enemyCount: 25, spawnInterval: 35, maxEnemies: 13},
+    {enemyCount: Infinity, spawnInterval: 30, maxEnemies: 17}
 ]
 
 //turns level number into the level's numbers cuz levels[0] is level 1
@@ -54,6 +54,7 @@ function startLevel(n) {
 }
 
 function updateLevel() {
+    updateRemaining()
 
     if (levelTransition) return
 
@@ -66,7 +67,7 @@ function updateLevel() {
 
         setTimeout(() => {
             if (!powerUps.gameOver) startLevel(nextLevel)
-            }, 5000)
+            }, 3500)
         
     }
 }
@@ -80,8 +81,35 @@ function showBanner(message) {
     bannerText.style('font-size', '36pt')
     bannerText.style('transform', 'translateX(-50%)')
     
-    //removes banner after 5 seconds
-    const b = bannerText
-    setTimeout(() => b.remove(), 5000)
+    //removes banner after 3.5 seconds
+    setTimeout(() => bannerText.remove(), 3500)
 }
 
+
+
+// ENEMIES REMAINING STUFF
+
+//the label at the top right
+let enemiesRemaining
+
+//runs every frame
+function updateRemaining() {
+    //removes the text on endless level
+    if (currentLevel >= levels.length) {
+        if (enemiesRemaining) {
+        enemiesRemaining.remove()
+        enemiesRemaining = null
+    }
+    return //stops it
+}
+//creates the label once
+if (!enemiesRemaining) {
+    enemiesRemaining = createDiv('')
+    enemiesRemaining.position(width - 155, 16)
+    enemiesRemaining.style('color', 'white')
+}
+//calculates enemies remaining = (still waiting to spawn + currently on screen)
+const remaining = ((getLevelData(currentLevel).enemyCount - levelSpawned) + enemySkeletons.length)
+//.html changes the text inside the label every frame
+enemiesRemaining.html(`Enemies Remaining: ${remaining}`)
+}
