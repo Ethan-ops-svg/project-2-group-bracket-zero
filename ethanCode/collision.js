@@ -26,5 +26,14 @@ function hitTest(a, b) {
   const aHi = Math.max(aPrev, a.z) + aZ;
   const bLo = Math.min(bPrev, b.z) - bZ;
   const bHi = Math.max(bPrev, b.z) + bZ;
-  return aLo <= bHi && bLo <= aHi;
+  const hit = aLo <= bHi && bLo <= aHi;
+  if (hit) reportShot(a, b);
+  return hit;
+}
+
+// Awards points when the thing that hit was a bullet.
+function reportShot(a, b) {
+  if (!(a instanceof Projectile)) return;
+  if (typeof scoreKeeper === "undefined" || !scoreKeeper) return;
+  scoreKeeper.enemyShot(b.enemyType);
 }
