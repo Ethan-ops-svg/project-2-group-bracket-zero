@@ -72,7 +72,8 @@ function draw() {
                 constrain(Math.random() * canvasWidth * 2 - canvasWidth, getWorldBounds().left, getWorldBounds().right),
                 canvasDepth,
                 25,
-                isUp
+                isUp,
+                Math.random() < 0.2 ? 'Comet' : 'Asteroid'
             )
         );
         //OLD CODE (if u want to revert it): 
