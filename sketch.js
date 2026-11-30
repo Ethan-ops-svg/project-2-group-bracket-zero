@@ -67,20 +67,30 @@ function draw() {
 
     if (spawn_timer % getSpawnInterval() === 0 && canSpawnEnemy() === true) {
         const isUp = Math.random() < 0.5;
+        //Chooses enemy type based on the current level's rarities
+        const enemyType = chooseEnemyType()
         enemySkeletons.push(
             new EnemyBody(
                 constrain(Math.random() * canvasWidth * 2 - canvasWidth, getWorldBounds().left, getWorldBounds().right),
                 canvasDepth,
                 25,
                 isUp,
-                Math.random() < 0.2 ? 'Comet' : 'Asteroid'
+                enemyType
             )
         );
         //OLD CODE (if u want to revert it): 
         //enemyImage.push(new asteroid(false));
 
         //NEW CODE: (20% chance of spawning nebulas)
-        enemyImage.push(Math.random() < 0.2 ? new nebula(false) : new asteroid(false))
+        //enemyImage.push(Math.random() < 0.2 ? new nebula(false) : new asteroid(false))
+
+        //NEW NEW CODE: (chooses enemy image based on the enemy type)
+        if (enemyType == 'Nebula' || enemyType == 'Quasar') {
+            enemyImage.push(new nebula(isUp))
+        } 
+        else{
+            enemyImage.push(new asteroid(isUp))
+        }
         onEnemySpawned()
     }
 

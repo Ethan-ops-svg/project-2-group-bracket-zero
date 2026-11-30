@@ -9,17 +9,29 @@ let currentLevel = 1
 // maxEnemies is the max amount of enemies that can be on screen at once. 
 //level 6 is an infinite mode so if you manage to clear the first 5 levels it's just an infinite mode until you die. 
 const levels = [
-    {enemyCount: 10, spawnInterval: 90, maxEnemies: 4},
-    {enemyCount: 13, spawnInterval: 70, maxEnemies: 6},
-    {enemyCount: 16, spawnInterval: 60, maxEnemies: 8},
-    {enemyCount: 20, spawnInterval: 50, maxEnemies: 10},
-    {enemyCount: 25, spawnInterval: 35, maxEnemies: 13},
-    {enemyCount: Infinity, spawnInterval: 30, maxEnemies: 17}
+    {enemyCount: 10, spawnInterval: 90, maxEnemies: 4, enemyRarities: {Asteroid: 1, Comet: 0, Nebula: 0.0, Quasar: 0.0}},
+    {enemyCount: 13, spawnInterval: 70, maxEnemies: 6, enemyRarities: {Asteroid: 0.8, Comet: 0.2, Nebula: 0.0, Quasar: 0.0}},
+    {enemyCount: 16, spawnInterval: 60, maxEnemies: 8, enemyRarities: {Asteroid: 0.6, Comet: 0.2, Nebula: 0.1, Quasar: 0.1}},
+    {enemyCount: 20, spawnInterval: 50, maxEnemies: 10, enemyRarities: {Asteroid: 0.5, Comet: 0.2, Nebula: 0.2, Quasar: 0.1}},
+    {enemyCount: 25, spawnInterval: 35, maxEnemies: 13, enemyRarities: {Asteroid: 0.3, Comet: 0.3, Nebula: 0.2, Quasar: 0.2}},
+    {enemyCount: Infinity, spawnInterval: 30, maxEnemies: 17, enemyRarities: {Asteroid: 0.2, Comet: 0.3, Nebula: 0.3, Quasar: 0.2}}
 ]
 
 //turns level number into the level's numbers cuz levels[0] is level 1
 function getLevelData(n) {
         return levels[n - 1]
+}
+
+function chooseEnemyType() {
+    const ranNum = Math.random()
+    const currRarities = getRarities()
+    let temp = 0
+    for (const [type, rarity] of Object.entries(currRarities)){
+        temp += rarity
+        if (ranNum < temp){
+            return(type)
+        }
+    }
 }
 
 //this is how many have spawned in the level so far
@@ -29,7 +41,9 @@ let levelSpawned = 0
 //transition between levels will have text and stuff. will block spawning for 2 seconds
 let levelTransition = false
 
-
+function getRarities(){ 
+    return getLevelData(currentLevel).enemyRarities
+}
 
 function getSpawnInterval() {
     return getLevelData(currentLevel).spawnInterval
