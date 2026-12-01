@@ -12,10 +12,7 @@
 
   <script type="module">
     import '@strudel/repl';
-
-    const soundtrack = `note("c4 e4 g4 b4")
-      .sound("sine")
-      .gain(0.3)`;
+    import soundtrack from './lydiaCode/music/soundtrack.strudel?raw';
 
     await customElements.whenDefined('strudel-editor');
 

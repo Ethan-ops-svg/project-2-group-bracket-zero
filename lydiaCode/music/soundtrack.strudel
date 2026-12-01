@@ -1,18 +1,44 @@
-setcpm(100 / 4)
+setcpm(280/4)
 
-// Main melody
-$: note("c4 eb4 g4 bb4")
-  .sound("sine")
-  .slow(2)
-  .gain(0.25)
-
-// Bass
-$: note("c2 ~ g2 ~")
-  .sound("triangle")
-  .gain(0.18)
-
-// Higher atmospheric notes
-$: note("g5 ~ eb5 ~")
-  .sound("sine")
+$: sound("bd bd bd bd")
   .slow(4)
-  .gain(0.1)
+  .filterWhen(t => t >= 12)
+
+//$: note("<[eb d c bb2] [c d eb f]>")
+//  .filterWhen(t => t >= 24)
+//  .attack(0.001)
+//  .decay(0.5)
+
+$: stack(
+  note("bb5 ~").slow(1.00),
+  note("a5 ~").slow(1.01),
+  note("f5 ~").slow(1.02),
+  note("d5 ~").slow(1.03),
+
+  note("bb4 ~").slow(1.04),
+  note("a4 ~").slow(1.05),
+  note("f4 ~").slow(1.06),
+  note("d4 ~").slow(1.07),
+
+  note("bb3 ~").slow(1.08),
+  note("a3 ~").slow(1.09),
+  note("f3 ~").slow(1.10),
+  note("d3 ~").slow(1.11),
+
+  note("bb2 ~").slow(1.12),
+  note("a2 ~").slow(1.13),
+  note("f2 ~").slow(1.14),
+  note("d2 ~").slow(1.15),
+
+  note("bb1 ~").slow(1.16),
+  note("a1 ~").slow(1.17),
+  note("f1 ~").slow(1.18),
+  note("d1 ~").slow(1.19),
+
+  note("bb0 ~").slow(1.20)
+     )
+  .postgain(0.4)
+  .sound("sin")
+  .attack(0.001)
+  .decay(0.5)
+  ._pianoroll()
