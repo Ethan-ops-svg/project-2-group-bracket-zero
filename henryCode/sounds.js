@@ -40,7 +40,8 @@ function loadSounds() {
     projectileSound.preservesPitch = false
 
     levelClearSound = new Audio('henryCode/levelClear.wav')
-    levelClearSound.volume = 0.8
+    levelClearSound.volume = 0.7
+    levelClearSound.preservesPitch = false
 
     levelSpeedSound = new Audio('henryCode/levelSpeed.wav')
     levelSpeedSound.volume = 0.6
