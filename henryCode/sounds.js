@@ -15,7 +15,7 @@ let levelSpeedSound
 
 function loadSounds() {
     playerHitSound = new Audio('henryCode/playerHit.wav')
-    playerHitSound.volume = 0.6
+    playerHitSound.volume = 0.2
     playerHitSound.playbackRate = 0.6
     playerHitSound.preservesPitch = false
 

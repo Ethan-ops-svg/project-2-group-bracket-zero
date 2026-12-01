@@ -1,0 +1,18 @@
+setcpm(100 / 4)
+
+// Main melody
+$: note("c4 eb4 g4 bb4")
+  .sound("sine")
+  .slow(2)
+  .gain(0.25)
+
+// Bass
+$: note("c2 ~ g2 ~")
+  .sound("triangle")
+  .gain(0.18)
+
+// Higher atmospheric notes
+$: note("g5 ~ eb5 ~")
+  .sound("sine")
+  .slow(4)
+  .gain(0.1)
