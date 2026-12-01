@@ -76,8 +76,18 @@ function updateLevel() {
         levelTransition = true
 
         const nextLevel = currentLevel + 1
+        const clearedLevel = currentLevel
 
         showBanner(nextLevel === levels.length ? `LEVEL ${nextLevel} - ENDLESS` : `LEVEL ${nextLevel}`)
+        //plays ding sound
+        playSound(levelClearSound)
+
+        setTimeout(() => {
+            if (!powerUps.gameOver) {
+                levelSpeedSound.playbackRate = (0.7 + (clearedLevel - 1) * 0.1)
+                playSound(levelSpeedSound)
+            }
+        }, 2500)
 
         setTimeout(() => {
             if (!powerUps.gameOver) startLevel(nextLevel)

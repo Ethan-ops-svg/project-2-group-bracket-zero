@@ -30,6 +30,7 @@ function setup() {
 
     p = new Player();
 
+    loadSounds()
     startLevel(1)
 }
 
@@ -153,6 +154,7 @@ function draw() {
             if (lostLife) {
                 background(255);
                 livesLabel.html(`Lives: ${powerUps.lives}`);
+                playSound(playerHitSound)
             }
             
             enemySkeletons.splice(i, 1);
@@ -186,6 +188,9 @@ function draw() {
             if (hitTest(projectile, enemy)) {
                 enemySkeletons.splice(j, 1);
                 enemyImage.splice(j, 1);
+                //makes the pitch between 0.8 and 1.6
+                enemyHitSound.playbackRate = (Math.random() * 0.8) + 0.8
+                playSound(enemyHitSound)
                 projectile.alive = false;
 
                 break;
@@ -201,6 +206,10 @@ function draw() {
         }
         if (hitTest(p, powerSkeletons[i])) {
             powerUps.collect(powerSkeletons[i].type, p);
+
+            if (powerSkeletons[i].type === "extraLife") {playSound(oneUpSound)}
+            if (powerSkeletons[i].type === "spreadShot") {playSound(spreadshotSound)}
+            if (powerSkeletons[i].type === "invincibility") {playSound(invincibilitySound)}
 
             livesLabel.html(`Lives: ${powerUps.lives}`);
 
