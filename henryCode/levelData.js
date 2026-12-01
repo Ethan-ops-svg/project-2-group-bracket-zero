@@ -17,7 +17,8 @@ const levels = [
     {enemyCount: Infinity, spawnInterval: 30, maxEnemies: 17, enemyRarities: {Asteroid: 0.2, Comet: 0.3, Nebula: 0.3, Quasar: 0.2}}
 ]
 
-//turns level number into the level's numbers cuz levels[0] is level 1
+//turns level number into the level's numbers cuz the array starts
+// at 0 so levels[0] is level 1, so n - 1
 function getLevelData(n) {
         return levels[n - 1]
 }
@@ -45,6 +46,7 @@ function getRarities(){
     return getLevelData(currentLevel).enemyRarities
 }
 
+//checks spawn interval time per enemy based on current level
 function getSpawnInterval() {
     return getLevelData(currentLevel).spawnInterval
 }
@@ -56,18 +58,21 @@ function canSpawnEnemy() {
     enemySkeletons.length < getLevelData(currentLevel).maxEnemies
 }
 
+//counts every time an enemy spawns. called by sketch.js
 function onEnemySpawned() {
     levelSpawned = levelSpawned + 1
 }
 
-//begins the level
+//begins the level n and resets spawn count and turns off level transition
 function startLevel(n) {
     currentLevel = n
     levelSpawned = 0
     levelTransition = false
 }
 
+//runs every frame (called by sketch.js)
 function updateLevel() {
+    //updates remaining enemies label at top right
     updateRemaining()
 
     if (levelTransition) return
@@ -82,6 +87,7 @@ function updateLevel() {
         //plays ding sound
         playSound(levelClearSound)
 
+        //plays levelClear jingle and it speeds up every level
         setTimeout(() => {
             if (!powerUps.gameOver) {
                 levelSpeedSound.playbackRate = (0.7 + (clearedLevel - 1) * 0.1)
@@ -95,7 +101,7 @@ function updateLevel() {
         
     }
 }
-//sets the banner's text and starts it's timer ticking down
+//sets the big level banner text at top of screen and gives it 3.5 second timer
 let bannerText
 function showBanner(message) {
     bannerText = createDiv(message)
