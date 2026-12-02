@@ -40,9 +40,7 @@
     <!-- <script src="lydiaCode/demo.js"></script> -->
 
     
-    <div id="music-container">
-      <!-- <h2>Game Soundtrack Editor</h2> -->
-
+    <!-- <div id="music-container">
       <iframe
         id="soundtrack-iframe"
         src="/strudel-test.html"
@@ -50,9 +48,9 @@
         style="width: 100%; height: 400px; border: none;"
         allow="autoplay"
       ></iframe>
-    </div>
+    </div> -->
 
-  <script>
+  <!-- <script>
     const musicFrame = document.getElementById('soundtrack-iframe');
 
     function sendMusicEvent(type, data = {}) {
@@ -67,7 +65,13 @@
         window.location.origin
       );
     });
+  </script> -->
+
+  <script>
+    window.sendMusicEvent = function() {};
   </script>
+
+  <script type="module" src="./lydiaCode/music/music.mjs"></script>
 
   </body>
 </html>

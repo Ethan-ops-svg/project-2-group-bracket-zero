@@ -1,11 +1,11 @@
 setcpm(280/4)
 
 $drums: stack(
-  s("bd:1").beat("0,7?,10",16).duck("3:4:5"),
+  s("bd:1").beat("0,7?,10",16),
   s("sd:2").beat("4,12",16),
   s("hh:4!8"),
   s("rd").slow(56).gain(1).room(8).decay(8),
-  s("cr").slow(56).gain(1).room(8).decay(8).crush(6)
+  s("cr").slow(56).gain(1).room(8).decay(8)
 ).slow(2)
   .filterWhen(t => t >= 10)
 
@@ -90,7 +90,7 @@ $backdrop: stack(
   .sound("sin")
   .attack(0.001)
   .decay("<0.5 0.25>".slow(112))
-  .gain(0.5)
+  .gain(0.3)
   .compressor("<0:1:0:.01:.1 -15:3:6:.003:.1>".slow(112))
   .lpf("<1500 1200>".slow(112))
   ._pianoroll()

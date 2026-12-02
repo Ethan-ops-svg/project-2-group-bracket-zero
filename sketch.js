@@ -15,26 +15,71 @@ let inputs;
 let worldSpeed = PHYSICS.baseScrollSpeed;
 let worldSpeedOffset = 0;
 
-function setup() {
-    const canvas = createCanvas(800, 400, WEBGL);
-    canvasElement = canvas;
+let gameReady = false;
+let gameStarted = false;
+let startLabel;
 
-    inputs = new InputState();
-    load_proj_frames();
+function startUp() {
+    if (!gameReady || gameStarted) return;
 
-    powerUps = new PowerUpManager;
+    gameStarted = true;
+    startLabel.remove();
 
     livesLabel = createDiv(`Lives: ${powerUps.lives}`);
     livesLabel.position(16, 16);
     livesLabel.style('color', 'white');
 
-    p = new Player();
+    startLevel(1);
+    sendMusicEvent('START_MUSIC');
 
+}
+
+async function setup() {
+    const canvas = createCanvas(800, 400, WEBGL);
+    canvasElement = canvas;
+
+    background(255);
+    startLabel = createScreenLabel("Loading...");
+
+    inputs = new InputState();
+    await load_proj_frames();
+    powerUps = new PowerUpManager;
+    p = new Player();
     loadSounds()
-    startLevel(1)
+
+    // Wait for the player's sprite frames
+    while (p.ship.frames.length !== 3) {
+        await new Promise(resolve =>
+            requestAnimationFrame(resolve)
+        );
+    }
+
+    // Wait for Strudel's module to become available
+    while (!window.musicReady) {
+        await new Promise(resolve =>
+            requestAnimationFrame(resolve)
+        );
+    }
+
+    // Wait for music initialization
+    await window.musicReady;
+
+    // Everything required above is ready
+    gameReady = true;
+
+    startLabel.html("Click to Play");
+    startLabel.style('cursor', 'pointer');
+
+    startLabel.mousePressed(startUp);
+    canvas.mousePressed(startUp);
 }
 
 function draw() {
+    if (!gameStarted) {
+        background(255);
+        return;
+    }
+    
     background(0);
 
     inputs.update();
@@ -277,17 +322,9 @@ function draw() {
     }
 
     if (powerUps.gameOver) {
-        // MUSIC EVENT //
-        sendMusicEvent("GAME_OVER", {
-            gameOver: powerUps.gameOver
-        });
+        sendMusicEvent("GAME_OVER");
         noLoop();
-        overLabel = createDiv(`GAME OVER`);
-        overLabel.position(width/2, height/2);
-        overLabel.style('font-weight', 'bold');
-        overLabel.style('color', 'black');
-        overLabel.style('font-size', '50pt');
-        overLabel.style('transform', 'translate(-50%, -50%)')
+        overLabel = createScreenLabel("GAME OVER");
     }
 }
 
@@ -313,4 +350,16 @@ function updateWorldSpeed() {
         }
     }
     worldSpeed = PHYSICS.baseScrollSpeed + worldSpeedOffset;
+}
+
+function createScreenLabel(message) {
+    const label = createDiv(message);
+
+    label.position(width/2, height/2);
+    label.style('font-weight', 'bold');
+    label.style('color', 'black');
+    label.style('font-size', '50pt');
+    label.style('transform', 'translate(-50%, -50%)');
+
+    return label;
 }
