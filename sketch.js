@@ -137,7 +137,17 @@ function draw() {
     // DRAW PLAYER //
 
     p.draw();
+
+    const wasInvincible = powerUps.invincible;
+
     powerUps.update(p);
+
+    // updates invincibility for music events
+    if (wasInvincible !== powerUps.invincible) {
+        sendMusicEvent("INVINCIBLE_CHANGE", {
+            invincible: powerUps.invincible
+        });
+    }
     p.update();
 
     // ENEMY COLLISION WITH PLAYER //
@@ -155,6 +165,11 @@ function draw() {
                 background(255);
                 livesLabel.html(`Lives: ${powerUps.lives}`);
                 playSound(playerHitSound)
+
+                // MUSIC EVENT //
+                sendMusicEvent("PLAYER_HIT", {
+                    lives: powerUps.lives
+                });
             }
             
             enemySkeletons.splice(i, 1);
@@ -207,9 +222,23 @@ function draw() {
         if (hitTest(p, powerSkeletons[i])) {
             powerUps.collect(powerSkeletons[i].type, p);
 
-            if (powerSkeletons[i].type === "extraLife") {playSound(oneUpSound)}
+            if (powerSkeletons[i].type === "extraLife") {
+                playSound(oneUpSound);
+
+                // update lives for music events
+                sendMusicEvent("PLAYER_HIT", {
+                    lives: powerUps.lives
+                });}
+
             if (powerSkeletons[i].type === "spreadShot") {playSound(spreadshotSound)}
-            if (powerSkeletons[i].type === "invincibility") {playSound(invincibilitySound)}
+            if (powerSkeletons[i].type === "invincibility") {
+                playSound(invincibilitySound);
+
+                // update invincibility for music events
+                sendMusicEvent("INVINCIBLE_CHANGE", {
+                    invincible: powerUps.invincible
+                });
+            }
 
             livesLabel.html(`Lives: ${powerUps.lives}`);
 
@@ -248,6 +277,10 @@ function draw() {
     }
 
     if (powerUps.gameOver) {
+        // MUSIC EVENT //
+        sendMusicEvent("GAME_OVER", {
+            gameOver: powerUps.gameOver
+        });
         noLoop();
         overLabel = createDiv(`GAME OVER`);
         overLabel.position(width/2, height/2);

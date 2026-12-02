@@ -54,6 +54,13 @@
 
   <script>
     const musicFrame = document.getElementById('soundtrack-iframe');
+
+    function sendMusicEvent(type, data = {}) {
+      musicFrame.contentWindow.postMessage(
+        {type, ...data},
+        window.location.origin
+      );
+    }
     document.addEventListener('click', () => {
       musicFrame.contentWindow.postMessage(
         { type: 'START_MUSIC' },
