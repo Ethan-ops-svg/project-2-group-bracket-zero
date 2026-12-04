@@ -9,7 +9,7 @@
 
 class EnemyBody {
   // isUp: true = on the ceiling, false = on the floor (same as enemy.up).
-  constructor(x, z, radius, isUp = false) {
+  constructor(x, z, radius, isUp = false, type = 'Asteroid') {
     const b = getWorldBounds();
     this.x = x;
     this.y = isUp ? b.ceiling : b.floor;
@@ -17,6 +17,7 @@ class EnemyBody {
     this.prevZ = z;
     this.radius = radius;
     this.alive = true;
+    this.enemyType = type;
   }
 
   getPosition() {
@@ -27,6 +28,10 @@ class EnemyBody {
   update(scrollSpeed) {
     this.prevZ = this.z;
     this.z -= scrollSpeed;
+    const movement = moveEnemy(this.x, this.y, this.z, this.enemyType);
+    this.x = movement.x;
+    this.y = movement.y;
+    this.z = movement.z;
     // Past the viewer: gone.
     if (this.z <= 0) this.alive = false;
   }

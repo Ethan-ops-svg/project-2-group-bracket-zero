@@ -11,7 +11,7 @@
 //   powerUps.update(player);                 // once per frame
 //   powerUps.collect(body.type, player);     // when the player hits a power-up
 //   if (powerUps.takeHit()) { ... }          // when an enemy hits the player
-//   powerUps.drawHud();                      // lives, timers, pickup message
+// Timers and pickup messages are shown on screen by hud.js.
 
 const POWERUP_TYPES = ["invincibility", "extraLife", "spreadShot"];
 
@@ -51,6 +51,9 @@ class PowerUpManager {
     this.notice = POWERUP_LABELS[type] || type;
     this.noticeTimer = PHYSICS.powerUpNoticeFrames;
     this.apply(player);
+    if (typeof scoreKeeper !== "undefined" && scoreKeeper) {
+      scoreKeeper.powerUpCollected();
+    }
   }
 
   // Counts the timers down and pushes the active effects onto the player.
@@ -82,37 +85,5 @@ class PowerUpManager {
     if (this.invincible || this.gameOver) return false;
     this.lives--;
     return true;
-  }
-
-  // ---- Drawing ------------------------------------------------------------
-
-  drawHud() {
-    push();
-    noStroke();
-    fill(255);
-    textSize(10);
-    textAlign(RIGHT, TOP);
-
-    let lines = `lives ${this.lives}`;
-    if (this.timers.invincibility > 0) {
-      lines += `\ninvincible ${(this.timers.invincibility / 60).toFixed(1)}s`;
-    }
-    if (this.timers.spreadShot > 0) {
-      lines += `\nspread ${(this.timers.spreadShot / 60).toFixed(1)}s`;
-    }
-    text(lines, canvasWidth - 6, 6);
-
-    if (this.noticeTimer > 0) {
-      textAlign(CENTER, CENTER);
-      textSize(16);
-      text(this.notice, canvasWidth / 2, canvasHeight / 2 - 60);
-    }
-
-    if (this.gameOver) {
-      textAlign(CENTER, CENTER);
-      textSize(24);
-      text("GAME OVER", canvasWidth / 2, canvasHeight / 2);
-    }
-    pop();
   }
 }

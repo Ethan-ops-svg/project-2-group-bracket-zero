@@ -130,6 +130,7 @@ class Weapon {
         shift = 0;
       }
       this.projectiles.push(new Projectile(owner.x, owner.y, owner.z, shift));
+      playSound(projectileSound) //Testing audio
       if (this.spread) {
         // Two extra bullets angled left and right.
         const v = PHYSICS.spreadShotSpeed;

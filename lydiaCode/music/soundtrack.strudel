@@ -1,0 +1,148 @@
+setcpm(280/4)
+let yummyStart = null 
+
+$drums: stack(
+  s("bd:1").beat("0,7?,10",16),
+  s("sd:2").beat("4,12",16),
+  s("hh:4!8"),
+  s("rd").slow(56).gain(1).room(8).decay(8),
+  s("cr").slow(56).gain(.5).roomsize(5).decay(8).lpf(3000)
+).slow(2)
+  .filterWhen(t => t >= 16)
+
+// $section2: stack(
+//   note("<c4  bb3 a3 g3>").beat("0",1).sound("sine"),
+//   note("<a2  d2  f#2 b2>").beat("<1 2 1>",1).sound("sine"),
+//   note("<eb2 g2  a2 d2>").beat("<1 2 1>",1).sound("sine")
+  
+// )
+
+$section1: stack(
+  note("<g2  g2  c3  d3>").beat("0",1).sound("sine"),
+  note("<bb3 bb3 eb3 f2>").beat("<1 2 1>",1).sound("sine"),
+  note("<d3  d3  g3  a3>").beat("<1 2 1>",1).sound("sine"),
+  note("<~   ~   ~   f3>").beat("7",4).sound("sine"),
+  note("<~   ~   ~   eb3>").beat("6",4).sound("sine")
+)
+.slow(2)
+.gain(0.4)
+.release(0.1)
+.lpf(2000)
+.filterWhen(t => t >= 8)
+.postgain(signal(() => window.musicState.lives === 1 ? 0 : 1))
+
+// $baseline: seq(
+//   $section1,
+//   $section2
+// ).slow(2).gain(0.5).release(0.1).lpf(1000)
+
+//[7 6 5 4]!2 [7 6 5 4]!2
+// [12 11 9 12 11 9]!2 [11 12 14 11 12 14]!2
+$yummy: n("<[7 6 5 4]!2 [7 6 5 4]!2 [14 13 12 11 14 13 12 11]!2 [11 12 13 14]!2>")
+  .scale("G6:minor")
+  .transpose(-8)
+  .attack(0.001)
+  .decay(1)
+  .gain(0.2)
+  .sound("sine")
+  .orbit(2)
+  .lpf(2000)
+  .room(2)
+  .fast(2)
+  .postgain(signal(t => {
+    if (!window.musicState.infinite) {
+      yummyStart = null;
+      return 0;
+    }
+    if (yummyStart === null) {
+      yummyStart = Math.ceil(t / 2) * 2;
+    }
+    return t >= yummyStart ? 1 : 0;
+  }))
+
+// $riser: s("pink@20 ~@92")
+//   .slow(112)
+//   .late(92)
+//   .attack(17.143)
+//   .decay(1)
+//   .sustain(1)
+//   .release(0.1)
+//   .hpf(300)
+//   .lpf(6000)
+//   .gain(0.7)
+//   .room(0.8)
+
+$deathsDoor: stack(
+  note("g1 ~ ~ ~")
+  .sound("sine")
+  .gain(0.8)
+  .sustain(2),
+  note("g2 ~ ~ ~")
+  .sound("sawtooth")
+  .lpf(200)
+  .distort(2)
+  .gain(0.3)
+  .sustain(1)
+  .room(2)
+).postgain(signal(() => window.musicState.lives === 1 ? 1 : 0))
+
+$invincible: note("~ eb5 g5 d5 eb5 g5 d5 eb5")
+  .attack(0.001).sound("sawtooth")
+  .room(2)
+  .gain(0.3)
+  .attack(0.01)
+  .postgain(signal(() => window.musicState.invincible === true ? 1 : 0))
+
+$backdrop: stack(
+  note("g8 ~").slow((448/448)).filterWhen(t => t < 16),
+  note("g8 ~").slow((448/448)).filterWhen(t => t >= 16).duck(1),
+  note("d8 ~").slow((448/447)),
+  note("g7 ~").slow((448/446)),
+  note("f7 ~").slow((448/445)),
+  note("eb7 ~").slow((448/444)),
+  note("d7 ~").slow((448/443)),
+  note("c7 ~").slow((448/442)),
+  note("bb6 ~").slow((448/441)),
+
+  note("g6 ~").slow((448/440)),
+  note("f6 ~").slow((448/439)),
+  note("eb6 ~").slow((448/438)),
+  note("d6 ~").slow((448/437)),
+  note("c6 ~").slow((448/436)),
+  note("bb5 ~").slow((448/435)),
+
+  note("g5 ~").slow((448/434)),
+  note("f5 ~").slow((448/433)),
+  note("eb5 ~").slow((448/432)),
+  note("d5 ~").slow((448/431)),
+  note("c5 ~").slow((448/430)),
+  note("bb4 ~").slow((448/429)),
+
+  note("g4 ~").slow((448/428)),
+  note("f4 ~").slow((448/427)),
+  note("eb4 ~").slow((448/426)),
+  note("d4 ~").slow((448/425)),
+  note("c4 ~").slow((448/424)),
+  note("bb3 ~").slow((448/423)),
+
+  note("g3 ~").slow((448/422)),
+  note("f3 ~").slow((448/421)),
+  note("d3 ~").slow((448/420)),
+  note("bb2 ~").slow((448/419)),
+
+  note("g2 ~").slow((448/418)).gain(1.3),
+  note("d2 ~").slow((448/417)).gain(1.3),
+  note("bb1 ~").slow((448/416)).gain(1.5),
+
+  note("g1 ~").slow((448/415)).gain(1.5),
+  note("d1 ~").slow((448/414)).gain(1.5),
+  note("bb0 ~").slow((448/413)).gain(1.5)
+  )
+  .postgain(0.4)
+  .sound("sin")
+  .attack(0.001)
+  .decay("<0.5 0.25>".slow(112))
+  .gain(0.1)
+  .compressor("<0:1:0:.01:.1 -15:3:6:.003:.1>".slow(112))
+  .lpf("<1500 1200>".slow(112))
+  ._pianoroll()

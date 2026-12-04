@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Strudel Soundtrack</title>
+</head>
+<body>
+  <h2>Game Soundtrack Editor</h2>
+
+  <strudel-editor id="game-soundtrack"></strudel-editor>
+
+  <script type="module">
+    import '@strudel/repl';
+    import soundtrack from './lydiaCode/music/soundtrack.strudel?raw';
+
+    // GLOBAL GAMESTATE VARS -- used for changing soundtrack based on game events
+    window.musicState = {
+      level: 1,
+      lives: 3,
+      invincible: false,
+      gameOver: false
+    }
+
+    // waits for the strudel editor to be generated
+    await customElements.whenDefined('strudel-editor');
+
+    // creates editable element for the strudel editor
+    const element = document.getElementById('game-soundtrack');
+
+    element.setAttribute('code', soundtrack);
+
+    // Wait for editor initialization
+    async function getEditor() {
+      while (!element.editor) {
+        await new Promise(resolve =>
+          requestAnimationFrame(resolve)
+        );
+      }
+      return element.editor;
+    }
+
+    const editor = await getEditor();
+
+    let started = false;
+
+    //checks for started music
+    async function startMusic() {
+      if (started) return;
+
+      try {
+        await editor.evaluate();
+        started = true;
+        console.log('Soundtrack started');
+      } catch (error) {
+        console.error('Soundtrack error:', error);
+      }
+    }
+
+    // Receive commands from the game
+    window.addEventListener('message', event => {
+      // checks that the element came from the correct window and origin
+      if (event.origin !== window.location.origin) return;
+      if (event.source !== window.parent) return;
+
+      const data = event.data;
+      const state = window.musicState;
+
+      switch(data.type) {
+        case 'START_MUSIC':
+          startMusic();
+          break;
+
+        case 'PLAYER_HIT':
+          state.lives = data.lives;
+          break;
+
+        case 'INVINCIBLE_CHANGE':
+          state.invincible = data.invincible;
+          break;
+
+        case 'GAME_OVER':
+          if (state.gameOver) break;
+          state.gameOver = true;
+          editor.stop();
+          break;
+      }
+    });
+
+    // Allow clicking inside the editor
+    document.addEventListener('click', startMusic, {
+      once: true
+    });
+  </script>
+</body>
+</html>

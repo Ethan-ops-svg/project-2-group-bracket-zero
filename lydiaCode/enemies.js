@@ -1,3 +1,5 @@
+
+
 class enemy {
     constructor (fileName, isUp = false) {
         this.physics;
@@ -38,7 +40,11 @@ class enemy {
         returns: none
         */
         if (mult > 0.1) {
-            this.hbox = 26;
+            if (this.fileName === "asteroid.png") {
+                this.hbox = 26;
+            } else if (this.fileName === "nebula.png") {
+                this.hbox = 15;
+            }
         }
         let currentFrameImg = this.get_frame();
         if (currentFrameImg) {
@@ -78,5 +84,20 @@ class asteroid extends enemy {
         this.frameY;
         this.current_frame = 0;
         this.total_frames = 8;
+    }
+}
+
+class nebula extends enemy {
+    constructor (isUp) {
+        super('nebula.png', isUp);
+
+        this.hbox = 0;
+        this.spriteW = 50;
+        this.spriteH = 50;
+
+        this.frameX;
+        this.frameY;
+        this.current_frame = 0;
+        this.total_frames = 4;
     }
 }
