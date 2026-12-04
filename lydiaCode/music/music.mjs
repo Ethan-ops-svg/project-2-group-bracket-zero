@@ -2,9 +2,11 @@
 import * as core from '@strudel/core';
 import * as mini from '@strudel/mini';
 import * as audio from '@strudel/webaudio';
+import * as tonal from '@strudel/tonal';
 
 import { transpiler } from '@strudel/transpiler';
 import soundtrack from './soundtrack.strudel?raw';
+
 
 
 // GLOBAL GAMESTATE VARS //
@@ -13,7 +15,8 @@ window.musicState = {
     level: 1,
     lives: 3,
     invincible: false,
-    gameOver: false
+    gameOver: false,
+    infinite: false
 };
 
 
@@ -54,7 +57,7 @@ async function preloadDrums() {
 // INITIALIZE STRUDEL //
 
 async function initializeMusic() {
-    await core.evalScope(core, mini, audio);
+    await core.evalScope(core, mini, audio, tonal);
     await audio.registerSynthSounds();
 
     const ds =
@@ -132,6 +135,10 @@ window.sendMusicEvent = function(type, data = {}) {
 
         case 'INVINCIBLE_CHANGE':
             state.invincible = data.invincible;
+            break;
+
+        case 'INFINITE':
+            state.infinite = data.infinite;
             break;
 
         case 'GAME_OVER':

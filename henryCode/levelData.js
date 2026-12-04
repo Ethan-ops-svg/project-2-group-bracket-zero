@@ -68,6 +68,8 @@ function startLevel(n) {
     currentLevel = n
     levelSpawned = 0
     levelTransition = false
+
+    sendMusicEvent('INFINITE', {infinite: currentLevel === 6});
 }
 
 //runs every frame (called by sketch.js)

@@ -20,9 +20,9 @@ const PHYSICS = {
   depthDrag: 0.95, // multiplier that eases depth speed back to 0 with no input
 
   // ---- Left / right (A / D) ----
-  sideAccel: 2,
+  sideAccel: 3,
   sideFriction: 0.8, // multiplier applied each frame with no A/D input
-  maxSideSpeed: 6,
+  maxSideSpeed: 7,
 
   // ---- Gravity and jumping (Space) ----
   gravity: 0.6, // constant acceleration; sign flips with gravityDir

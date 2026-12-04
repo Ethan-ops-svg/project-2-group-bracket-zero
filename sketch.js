@@ -18,6 +18,7 @@ let worldSpeedOffset = 0;
 let gameReady = false;
 let gameStarted = false;
 let startLabel;
+let controls;
 
 function startUp() {
     if (!gameReady || gameStarted) return;
@@ -72,6 +73,15 @@ async function setup() {
 
     startLabel.mousePressed(startUp);
     canvas.mousePressed(startUp);
+
+    controls = createDiv("w: speed up\ns: slow down\na: left\nd: right\nspace: jump\n shift: shoot");
+
+    controls.position(width, 0);
+    controls.style('white-space', 'pre-line')
+    controls.style('color', 'black');
+    controls.style('font-size', '25pt');
+    controls.style('transform', 'translate(10%, 10%)');
+
 }
 
 function draw() {
