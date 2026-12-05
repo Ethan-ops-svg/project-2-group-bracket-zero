@@ -171,30 +171,6 @@ class Player {
     this.ship.spinning = true;
   }
 
-  // Puts the player back at the start for a new game, without creating a new
-  // ship (which would reload its sprite sheet).
-  reset() {
-    const b = getWorldBounds();
-    this.x = b.centerX;
-    this.y = b.floor;
-    this.vx = 0;
-    this.vy = 0;
-    this.vz = 0;
-    this.gravityDir = 1;
-    this.grounded = true;
-    this.distance = 0;
-    this.invincible = false;
-
-    this.weapon.projectiles = [];
-    this.weapon.cooldown = 0;
-    this.weapon.spread = false;
-
-    this.ship.up = false;
-    this.ship.spinning = false;
-    this.ship.rot = 0;
-    this.ship.current_frame = 0;
-  }
-
   // ---- Drawing ------------------------------------------------------------
 
   draw() {

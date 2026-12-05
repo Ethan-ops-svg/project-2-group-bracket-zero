@@ -4,11 +4,8 @@
 
 let proj_sheet = null;
 let proj_frames = [];
-let proj_loading = false; // true once loading has started, so it only happens once
 
 async function load_proj_frames() {
-  if (proj_loading) return;
-  proj_loading = true;
   await loadImage(
     "lydiaCode/projectile.png",
     (img) => {
@@ -100,7 +97,7 @@ class Projectile {
     if (p.scale <= 0) return;
     let currentFrameImg = this.getFrame();
     if (currentFrameImg) {
-      image(currentFrameImg, p.x, p.y + this.shift, this.spriteW * p.scale, this.spriteH * p.scale)
+      image(currentFrameImg, p.x, p.y + this.shift*p.scale, this.spriteW * p.scale, this.spriteH * p.scale)
     }
   }
 }
@@ -123,9 +120,9 @@ class Weapon {
     if (!owner.spinning && firing && this.cooldown <= 0) {
       let shift;
       if (owner.y < 0) { // shifts projectiles to spawn in front of ship
-        shift = 20;
+        shift = 25;
       } else if (owner.y > 0) {
-        shift = -20;
+        shift = -25;
       } else {
         shift = 0;
       }

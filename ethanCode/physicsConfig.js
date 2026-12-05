@@ -12,6 +12,7 @@ const PHYSICS = {
   // W and S don't move the player in z. They change how fast the world scrolls
   // toward the viewer, so enemies close in faster (W) or slower (S).
   baseScrollSpeed: 5, // z units/frame the world moves at with no input
+  baseSpeedIncrease: 0.001, // increase base world speed as game progresses, difficulty scaling
   maxForwardSpeed: 6, // extra scroll speed from W  -> world speed up to 11
   maxBackwardSpeed: 3, // reduced scroll speed from S -> world speed down to 2
   forwardAccel: 0.25,
@@ -30,18 +31,12 @@ const PHYSICS = {
 
   // ---- Shooting (hold Shift) ----
   fireCooldown: 8, // frames between shots
-  bulletSpeed: 20, // z units/frame, away from the viewer
+  bulletSpeed: 10, // z units/frame, away from the viewer
   bulletSize: 12, // diameter at scale 1
   bulletRadius: 6, // hit radius at scale 1
 
   // ---- Enemies ----
   spawnInterval: 90, // frames between asteroid spawns in sketch.js
-
-  // ---- Score ----
-  killPoints: 100, // per enemy destroyed, times the speed multiplier
-  pickupPoints: 50, // per power-up collected
-  distancePointsPerUnit: 0.02, // points per z unit the world scrolls (~6 per second at base speed)
-  scorePopupFrames: 45, // how long a floating "+100" stays on screen
 
   // ---- Lives ----
   startingLives: 3,
