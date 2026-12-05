@@ -1,5 +1,23 @@
-setcpm(280/4)
-let yummyStart = null 
+setcpm(300/4)
+let yummyStart = null
+let chordStart = null
+
+function scheduleInfinite(t) {
+  if (window.musicState.infinite && yummyStart === null) {
+    yummyStart = Math.ceil(t / 2) * 2
+    chordStart = Math.ceil(t / 16) * 16
+  }
+}
+
+function infinitePlaying(t) {
+  scheduleInfinite(t)
+  return yummyStart !== null && t >= yummyStart
+}
+
+function infiniteChords(t) {
+  scheduleInfinite(t)
+  return chordStart !== null && t >= chordStart
+}
 
 $drums: stack(
   s("bd:1").beat("0,7?,10",16),
@@ -9,13 +27,48 @@ $drums: stack(
   s("cr").slow(56).gain(.5).roomsize(5).decay(8).lpf(3000)
 ).slow(2)
   .filterWhen(t => t >= 16)
+  .postgain(signal(t => infinitePlaying(t) ? 0 : 1))
 
-// $section2: stack(
-//   note("<c4  bb3 a3 g3>").beat("0",1).sound("sine"),
-//   note("<a2  d2  f#2 b2>").beat("<1 2 1>",1).sound("sine"),
-//   note("<eb2 g2  a2 d2>").beat("<1 2 1>",1).sound("sine")
+const Dmadd4 = note("[d3,a4,f4,g4]")
+const bass = note("g1@6.5 f1@1.5 d1@4 g1@4").slow(4)
+
+$section2: stack(
+  timeCat(
+    [6.5, chord("Gmadd9").voicing()],
+    [1.5, chord("F6").voicing()],
+    [4, Dmadd4],
+    [4, chord("Gmadd9").voicing()]
+  ).slow(4).attack(0.2).sound("sine").gain(0.2),
   
-// )
+  // Low bass
+  bass
+    .s("sine")
+    .penv(12)
+    .pattack(0)
+    .pdecay(0.05)
+    .psustain(0)
+    .attack(0.005)
+    .decay(0.4)
+    .sustain(1)
+    .release(0.05)
+    .gain(0.2),
+
+  // Mid-bass
+  bass.transpose(12)
+    .s("sawtooth")
+    .lpf(200)
+    .lpenv(4)
+    .lpattack(0.001)
+    .lpdecay(0.15)
+    .lpsustain(0)
+    .distort(1.5)
+    .attack(0.005)
+    .decay(0.25)
+    .sustain(1)
+    .release(0.05)
+    .gain(1),
+
+).slow(4).orbit(2).postgain(signal(t => infiniteChords(t) ? 1 : 0))
 
 $section1: stack(
   note("<g2  g2  c3  d3>").beat("0",1).sound("sine"),
@@ -24,41 +77,32 @@ $section1: stack(
   note("<~   ~   ~   f3>").beat("7",4).sound("sine"),
   note("<~   ~   ~   eb3>").beat("6",4).sound("sine")
 )
-.slow(2)
-.gain(0.4)
-.release(0.1)
-.lpf(2000)
-.filterWhen(t => t >= 8)
-.postgain(signal(() => window.musicState.lives === 1 ? 0 : 1))
+  .slow(2)
+  .gain(0.4)
+  .release(0.1)
+  .lpf(2000)
+  .filterWhen(t => t >= 8)
+  .postgain(signal(t =>
+    !infinitePlaying(t) &&
+    window.musicState.lives !== 1 ? 1 : 0
+))
 
-// $baseline: seq(
-//   $section1,
-//   $section2
-// ).slow(2).gain(0.5).release(0.1).lpf(1000)
-
-//[7 6 5 4]!2 [7 6 5 4]!2
-// [12 11 9 12 11 9]!2 [11 12 14 11 12 14]!2
-$yummy: n("<[7 6 5 4]!2 [7 6 5 4]!2 [14 13 12 11 14 13 12 11]!2 [11 12 13 14]!2>")
-  .scale("G6:minor")
-  .transpose(-8)
+$yummy: n("<[10 9 7 5]!2 [10 9 7 5]!2 [17 16 14 12 17 16 14 12]!2 [7 8 9 10]!2>")
+  // .penv("<-4 -2 0 -2>")
+  // .pattack(0)
+  // .pdecay("<0.025 0.025 0 0.025>")
+  .s("supersaw")
+  .scale("G4:minor")
   .attack(0.001)
-  .decay(1)
+  .decay(0.2)
   .gain(0.2)
-  .sound("sine")
+  // .sound("sine")
   .orbit(2)
   .lpf(2000)
-  .room(2)
+  .room(0) // start at 2 and decrease until drop
   .fast(2)
-  .postgain(signal(t => {
-    if (!window.musicState.infinite) {
-      yummyStart = null;
-      return 0;
-    }
-    if (yummyStart === null) {
-      yummyStart = Math.ceil(t / 2) * 2;
-    }
-    return t >= yummyStart ? 1 : 0;
-  }))
+  ._pianoroll()
+  .postgain(signal(t => infinitePlaying(t) ? 1 : 0))
 
 // $riser: s("pink@20 ~@92")
 //   .slow(112)
